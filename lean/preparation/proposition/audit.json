@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "c=0 被排除。原文紧接着猜测具体数值，存在题面保留正数域。",
+      "clause": "absolute-constant",
+      "conclusion": "固定 c 用于每个集合各自的存在角度断言，保留原作者的绝对常数。",
+      "definitions": "这里的 c 是 Chowla 式 (14) 的 B，Lean 对它施加实数上的严格正性。",
+      "dependencies": "常数的类型、严格序及平方根表达式都采用 Mathlib 的实数。",
+      "hypotheses": "常数须与频率及其个数无关，Lean 将它置于集合量词之前。",
+      "nonvacuity": "例如 c=1/2 属于正实数域，是否有通用常数取决于所有集合的界。",
+      "quantifiers": "先存在一个实常数 c，再对全部有限频率集量化，保证常数全局统一。",
+      "scope_and_credit": "绝对常数直接来自 Chowla 1965 年第 130 页式 (14)，1961 年已有同问的转述。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许任意正单例，空集和频率为零的集被排除。互异约束排除重复。",
+      "clause": "distinct-positive-frequencies",
+      "conclusion": "在准确复现定义域后，命题要求每个这样的集合都达到严格平方根界。",
+      "definitions": "Finset 保证互异。自然数域中排除零即各元素严格为正，A.card 是项数。",
+      "dependencies": "使用 Mathlib 的 Finset、自然数成员正性和基数转为实数的强制转换。",
+      "hypotheses": "两个蕴含的前件分别排除空集和含零集。每个正整数频率可任意大。",
+      "nonvacuity": "集合 {1} 符合两项前件，任一正整数 n 的单例也符合。",
+      "quantifiers": "集合量词遍历所有满足非空和成员为正的自然数有限集合。",
+      "scope_and_credit": "Chowla 第 128 页式 (1) 前明确写互异正整数。冻结以该作者版本确定定义域。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "实角可约到 [0,2π)。闭区间右端点与左端点同值，严格不等号照旧。",
+      "clause": "strict-square-root-bound",
+      "conclusion": "严格小于负 c 乘实数基数平方根，等价于该周期函数最小值严格低于同一阈值。",
+      "definitions": "Finite sum each frequency once means coefficient one and zero phase. The right side uses the real square root of the number of terms.",
+      "dependencies": "Lean 只使用 Mathlib 的有限和、实余弦和实平方根。周期性与紧性用于核对原文语义。",
+      "hypotheses": "只对互异正频率的非空集合要求界。整数频率使余弦和具有共同周期 2π。",
+      "nonvacuity": "对单例 {n}，角 π/n 使余弦为 −1，说明角度存在性含有真实可比较的值。",
+      "quantifiers": "每个允许的集合 A 各自有一个实角 θ。这个存在量词处于集合量词之后。",
+      "scope_and_credit": "Chowla 式 (14) 是该结论。素数平方手稿及固定 Lean 反例在全部角上给出相反的严格界。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ea6a6eb7cc69d7fc20f14a4db7651960b60ca8805c60190959e24f4c755134db",
+  "repository": "lean4human/L4H-20261216-123319-7D65-ChowlaCosineSquareRootBound",
+  "reviewer_operation": "site-review-ZvIDmgFlgij6noqze7BhSgMEcx8Ej5Vg5wz4Y0F6j8I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "存在一个实常数 c>0，对每个非空有限正整数频率集，都有一个实角使余弦和严格小于 −c√|A|。频率互异，系数一且相位零。 整数频率使余弦和为连续 2π 周期函数，在 [0,2π] 取得最小值。右端点与左端点同值。实角域上存在某处严格低于阈值与原文最小值严格低于阈值等价。 第 130 页式 (14) 要求同一个绝对正常数，B⁻¹=10⁴⁰ 是后随的可能取值。第 128 页式 (2) 追述 Ankeny–Chowla 的任意固定负深度提问，式 (3) 是 Littlewood 的绝对值积分猜想。平方根断言按 Chowla 1965 年自己陈述的互异正整数域登记。1961 是可核的转述年份，确切首提年份待考。 取 ε=c，基数下限取 1。把正自然数有限集经 PNat.val 单射映入自然数，基数保持且零不在其中。对猜想给出的 θ 代 t=θ/(2π)，有限和换元后得到对同一个值的两条相反严格不等式。",
+  "source_digest": "9ba939585d43f19c5c59321ebd69e505f87c648924030ad004d5b4a14f1881aa",
+  "target_id": "proposition"
+}

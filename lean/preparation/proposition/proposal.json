@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist an absolute constant $c>0$",
+      "id": "absolute-constant",
+      "lean_fragment": "∃ c : ℝ, 0 < c ∧\n    ∀ A : Finset ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A$ be a nonempty finite set of positive integers, and set $N=|A|$.",
+      "id": "distinct-positive-frequencies",
+      "lean_fragment": "∀ A : Finset ℕ, A.Nonempty → 0 ∉ A →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is an angle $\\theta\\in\\mathbb{R}$ satisfying\n\n$$\\sum_{n\\in A}\\cos(n\\theta)<-c\\sqrt{N}\\,?$$",
+      "id": "strict-square-root-bound",
+      "lean_fragment": "∃ θ : ℝ,\n        (∑ n ∈ A, Real.cos ((n : ℝ) * θ)) < -c * Real.sqrt (A.card : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-94dfdb3dffa76923dd947bce9007dc5b91cafe31",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement fixes one absolute constant for all nonempty sets of positive frequencies. This lets a counterexample for each proposed constant settle the exact claim.",
+      "credit": "Sarvadaman Chowla proposed the square-root bound, recorded by Paul Erdős in 1961 and stated as equation (14) by Chowla in 1965. Astra 6.2, prompted by Shengtong Zhang, produced the written counterexample. Claude Opus 5.5 agents in Cursor, directed by Zhang, formalized it in Lean.",
+      "motivation": "How negative can a sum of cosine waves with distinct positive integer frequencies be forced to become as the number of frequencies grows?",
+      "statement": "Does there exist an absolute constant $c>0$ such that for every such set $A$ there is an angle $\\theta\\in\\mathbb{R}$ satisfying\n\n$$\\sum_{n\\in A}\\cos(n\\theta)<-c\\sqrt{N}\\,?$$",
+      "title": "Chowla’s cosine problem (Erdős Problem 510)"
+    },
+    "zh": {
+      "contribution": "Lean 命题为全部非空正频率集固定同一个绝对常数。对每个候选常数给出一个反例，便能否证完整命题。",
+      "credit": "萨瓦达曼·乔拉提出平方根界，保罗·埃尔德什于 1961 年转述，乔拉于 1965 年写为式 (14)。Astra 6.2 在 Shengtong Zhang 提示下给出书面反例，张指导 Cursor 中的 Claude Opus 5.5 agents 将其形式化。",
+      "motivation": "互异正整数频率的余弦和随频率数增长时，它的最小值能保证达到多大的负值？",
+      "statement": "是否存在绝对常数 $c>0$，使得对每个这样的集合 $A$，都存在实数角 $\\theta\\in\\mathbb{R}$ 满足\n\n$$\\sum_{n\\in A}\\cos(n\\theta)<-c\\sqrt{N}\\,?$$",
+      "title": "Chowla 余弦和问题（Erdős 第 510 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-123319-7D65-ChowlaCosineSquareRootBound",
+  "review_scope": {
+    "boundary_cases": "允许任意正整数单例。排除空集及零频率并保留严格比较，原文也涵盖小基数。",
+    "correspondence": {
+      "conclusion": "存在一个实常数 c>0，对每个非空有限正整数频率集，都有一个实角使余弦和严格小于 −c√|A|。频率互异，系数一且相位零。",
+      "correspondence": "整数频率使余弦和为连续 2π 周期函数，在 [0,2π] 取得最小值。右端点与左端点同值。实角域上存在某处严格低于阈值与原文最小值严格低于阈值等价。",
+      "definitions": "N 是有限集的基数，每项为 cos(nθ)，系数为一、相位为零。",
+      "hypotheses": "正实常数处在集合量词之前。A.Nonempty 和 0 ∉ A 限定 Finset ℕ 到非空互异正频率集。",
+      "reviewer": "site-review-ZvIDmgFlgij6noqze7BhSgMEcx8Ej5Vg5wz4Y0F6j8I",
+      "scope": "完整收录 1965 年式 (14) 的真假命题。可能的具体常数值、早期无界性问题和 Littlewood 积分问题各有独立语境。",
+      "source_statement": "Sarvadaman Chowla 1965 年第 128 页式 (1) 及第 130 页式 (14)，结合 Erdős 1961 年第 247–248 页转述。"
+    },
+    "dependencies": "冻结目标导入 Mathlib，使用自然数有限集、实数余弦和平方根。固定上游反例通过正自然数嵌入与实角换元对应本目标。",
+    "domains": "频率为互异正整数，A 为有限非空集合，θ 与 c 为实数，基数转换为实数后取平方根。",
+    "nonvacuity": "集合 {1} 合法，且在 θ=π 时余弦为 −1。非空及零不属于集合的前件均可满足。",
+    "preparer": "site-publication-94dfdb3dffa76923dd947bce9007dc5b91cafe31",
+    "reviewer": "site-review-ZvIDmgFlgij6noqze7BhSgMEcx8Ej5Vg5wz4Y0F6j8I",
+    "source_sha256": "9ba939585d43f19c5c59321ebd69e505f87c648924030ad004d5b4a14f1881aa",
+    "target_digest": "5cdbba3af4c4203a2fc945acf7160960af55e80329608c9b70dc0b04fe1cec0d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sarvadaman Chowla"
+    ],
+    "locator": "Erdős, Some unsolved problems, Section IV, item 2, printed p. 248, opening paragraph, referring to equation (IV.2.2) on printed p. 247. Chowla, Some Applications of a Method of A. Selberg, Section 1, printed pp. 128 and 130, equations (1) and (14).",
+    "path": "README.md",
+    "prior_credit": "Sarvadaman Chowla proposed the square-root bound, as reported by Paul Erdős in 1961 and stated by Chowla in 1965. Nesmith C. Ankeny and Chowla posed the earlier question of divergence of the least negative depth. The 2026 prime-square counterexample and written proof were produced by Astra 6.2 prompted by Shengtong Zhang. The Lean formalization was produced by Claude Opus 5.5 agents in Cursor under Zhang’s direction and is registered at Palomar.",
+    "revision": "94dfdb3dffa76923dd947bce9007dc5b91cafe31",
+    "sha256": "9ba939585d43f19c5c59321ebd69e505f87c648924030ad004d5b4a14f1881aa"
+  },
+  "source_digest": "9ba939585d43f19c5c59321ebd69e505f87c648924030ad004d5b4a14f1881aa",
+  "sources": {
+    "README.md": {
+      "sha256": "9ba939585d43f19c5c59321ebd69e505f87c648924030ad004d5b4a14f1881aa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Chowla's cosine problem as recorded by Erdős, Some unsolved problems,\n    Section IV, item 2, and stated by Chowla in Some Applications of a\n    Method of A. Selberg, equations (1) and (14). -/\ndef wishpool_target_prop : Prop :=\n  ∃ c : ℝ, 0 < c ∧\n    ∀ A : Finset ℕ, A.Nonempty → 0 ∉ A →\n      ∃ θ : ℝ,\n        (∑ n ∈ A, Real.cos ((n : ℝ) * θ)) < -c * Real.sqrt (A.card : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "5cdbba3af4c4203a2fc945acf7160960af55e80329608c9b70dc0b04fe1cec0d"
+  },
+  "target_id": "proposition"
+}

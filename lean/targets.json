@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "5cdbba3af4c4203a2fc945acf7160960af55e80329608c9b70dc0b04fe1cec0d",
-      "source": {
-        "revision": "94dfdb3dffa76923dd947bce9007dc5b91cafe31",
-        "path": "README.md",
-        "sha256": "9ba939585d43f19c5c59321ebd69e505f87c648924030ad004d5b4a14f1881aa",
-        "authors": [
-          "Sarvadaman Chowla"
-        ],
-        "locator": "Erdős, Some unsolved problems, Section IV, item 2, printed p. 248, opening paragraph, referring to equation (IV.2.2) on printed p. 247. Chowla, Some Applications of a Method of A. Selberg, Section 1, printed pp. 128 and 130, equations (1) and (14).",
-        "prior_credit": "Sarvadaman Chowla proposed the square-root bound, as reported by Paul Erdős in 1961 and stated by Chowla in 1965. Nesmith C. Ankeny and Chowla posed the earlier question of divergence of the least negative depth. The 2026 prime-square counterexample and written proof were produced by Astra 6.2 prompted by Shengtong Zhang. The Lean formalization was produced by Claude Opus 5.5 agents in Cursor under Zhang’s direction and is registered at Palomar."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist an absolute constant $c>0$ such that for every such set $A$ there is an angle $\\theta\\in\\mathbb{R}$ satisfying\n\n$$\\sum_{n\\in A}\\cos(n\\theta)<-c\\sqrt{N}\\,?$$",
@@ -35,7 +23,43 @@
           "title": "Chowla 余弦和问题（Erdős 第 510 题）",
           "value": "这一定题明确了互异正频率余弦和的最小值应满足怎样的一致平方根界，便于核验素数平方构造所得的反例，并与对每个频率集均成立的较弱界作比较。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "允许任意正整数单例。排除空集及零频率并保留严格比较，原文也涵盖小基数。",
+        "correspondence": {
+          "conclusion": "存在一个实常数 c>0，对每个非空有限正整数频率集，都有一个实角使余弦和严格小于 −c√|A|。频率互异，系数一且相位零。",
+          "correspondence": "整数频率使余弦和为连续 2π 周期函数，在 [0,2π] 取得最小值。右端点与左端点同值。实角域上存在某处严格低于阈值与原文最小值严格低于阈值等价。",
+          "definitions": "N 是有限集的基数，每项为 cos(nθ)，系数为一、相位为零。",
+          "hypotheses": "正实常数处在集合量词之前。A.Nonempty 和 0 ∉ A 限定 Finset ℕ 到非空互异正频率集。",
+          "reviewer": "site-review-ZvIDmgFlgij6noqze7BhSgMEcx8Ej5Vg5wz4Y0F6j8I",
+          "scope": "完整收录 1965 年式 (14) 的真假命题。可能的具体常数值、早期无界性问题和 Littlewood 积分问题各有独立语境。",
+          "source_statement": "Sarvadaman Chowla 1965 年第 128 页式 (1) 及第 130 页式 (14)，结合 Erdős 1961 年第 247–248 页转述。"
+        },
+        "dependencies": "冻结目标导入 Mathlib，使用自然数有限集、实数余弦和平方根。固定上游反例通过正自然数嵌入与实角换元对应本目标。",
+        "domains": "频率为互异正整数，A 为有限非空集合，θ 与 c 为实数，基数转换为实数后取平方根。",
+        "evidence": {
+          "audit_sha256": "9a0e3d1887e6d518d5e5c374ad4b110bacc58a2c90b3622007816c13ab4fc5fa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ea6a6eb7cc69d7fc20f14a4db7651960b60ca8805c60190959e24f4c755134db"
+        },
+        "nonvacuity": "集合 {1} 合法，且在 θ=π 时余弦为 −1。非空及零不属于集合的前件均可满足。",
+        "preparer": "site-publication-94dfdb3dffa76923dd947bce9007dc5b91cafe31",
+        "reviewer": "site-review-ZvIDmgFlgij6noqze7BhSgMEcx8Ej5Vg5wz4Y0F6j8I",
+        "source_sha256": "9ba939585d43f19c5c59321ebd69e505f87c648924030ad004d5b4a14f1881aa",
+        "target_digest": "5cdbba3af4c4203a2fc945acf7160960af55e80329608c9b70dc0b04fe1cec0d"
+      },
+      "source": {
+        "authors": [
+          "Sarvadaman Chowla"
+        ],
+        "locator": "Erdős, Some unsolved problems, Section IV, item 2, printed p. 248, opening paragraph, referring to equation (IV.2.2) on printed p. 247. Chowla, Some Applications of a Method of A. Selberg, Section 1, printed pp. 128 and 130, equations (1) and (14).",
+        "path": "README.md",
+        "prior_credit": "Sarvadaman Chowla proposed the square-root bound, as reported by Paul Erdős in 1961 and stated by Chowla in 1965. Nesmith C. Ankeny and Chowla posed the earlier question of divergence of the least negative depth. The 2026 prime-square counterexample and written proof were produced by Astra 6.2 prompted by Shengtong Zhang. The Lean formalization was produced by Claude Opus 5.5 agents in Cursor under Zhang’s direction and is registered at Palomar.",
+        "revision": "94dfdb3dffa76923dd947bce9007dc5b91cafe31",
+        "sha256": "9ba939585d43f19c5c59321ebd69e505f87c648924030ad004d5b4a14f1881aa"
+      },
+      "state": "ready",
+      "target_digest": "5cdbba3af4c4203a2fc945acf7160960af55e80329608c9b70dc0b04fe1cec0d"
     }
   }
 }
